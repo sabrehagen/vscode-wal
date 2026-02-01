@@ -55,6 +55,11 @@ export interface ColorOptions
     ScrollbarColors,
     BadgeColors,
     ProgressBarColors,
+    BannerColors,
+    IconColors,
+    ToolbarColors,
+    ActionBarColors,
+    MenuColors,
     ListsAndTreesColors,
     ActivityBarColors,
     SideBarColors,
@@ -105,7 +110,12 @@ export type TextColors = Partial<
 
 type ButtonColors = Partial<
   Record<
-    'button.background' | 'button.foreground' | 'button.hoverBackground',
+    | 'button.background'
+    | 'button.foreground'
+    | 'button.hoverBackground'
+    | 'button.secondaryBackground'
+    | 'button.secondaryForeground'
+    | 'button.secondaryHoverBackground',
     string
   >
 >;
@@ -152,6 +162,42 @@ type BadgeColors = Partial<
 >;
 
 type ProgressBarColors = Partial<Record<'progressBar.background', string>>;
+
+type BannerColors = Partial<
+  Record<
+    'banner.background' | 'banner.foreground' | 'banner.iconForeground',
+    string
+  >
+>;
+
+type IconColors = Partial<
+  Record<'icon.foreground' | 'icon.hoverForeground', string>
+>;
+
+type ToolbarColors = Partial<
+  Record<
+    | 'toolbar.hoverBackground'
+    | 'toolbar.hoverOutline'
+    | 'toolbar.activeBackground',
+    string
+  >
+>;
+
+type ActionBarColors = Partial<Record<'actionBar.toggledBackground', string>>;
+
+type MenuColors = Partial<
+  Record<
+    | 'menu.background'
+    | 'menu.foreground'
+    | 'menu.selectionBackground'
+    | 'menu.selectionForeground'
+    | 'menu.separatorBackground'
+    | 'menubar.selectionBackground'
+    | 'menubar.selectionForeground'
+    | 'menubar.selectionBorder',
+    string
+  >
+>;
 
 export type ListsAndTreesColors = Partial<
   Record<
@@ -397,13 +443,43 @@ export type StatusBarColors = Partial<
   >
 >;
 
-type TitleBarColors = Partial<
+export type TitleBarColors = Partial<
   Record<
     | 'titleBar.activeBackground'
     | 'titleBar.activeForeground'
     | 'titleBar.inactiveBackground'
     | 'titleBar.inactiveForeground'
     | 'titleBar.border',
+    string
+  >
+>;
+
+export type QuickInputColors = Partial<
+  Record<
+    | 'quickInput.background'
+    | 'quickInput.foreground'
+    | 'quickInputTitle.background'
+    | 'quickInputList.focusBackground'
+    | 'quickInputList.focusForeground'
+    | 'quickInputList.focusIconForeground'
+    | 'quickInputList.activeSelectionBackground'
+    | 'quickInputList.activeSelectionForeground'
+    | 'quickInputList.inactiveSelectionBackground'
+    | 'quickInputList.inactiveSelectionForeground'
+    | 'quickInputList.inactiveFocusBackground'
+    | 'pickerGroup.border'
+    | 'pickerGroup.foreground',
+    string
+  >
+>;
+
+export type CommandCenterColors = Partial<
+  Record<
+    | 'commandCenter.background'
+    | 'commandCenter.foreground'
+    | 'commandCenter.activeBackground'
+    | 'commandCenter.activeForeground'
+    | 'commandCenter.border',
     string
   >
 >;

@@ -15,6 +15,9 @@ import {
   TabColors,
   ListsAndTreesColors,
   GitColors,
+  TitleBarColors,
+  QuickInputColors,
+  CommandCenterColors,
 } from './types';
 
 function shadeColor(color: string, amt: number): string {
@@ -22,7 +25,8 @@ function shadeColor(color: string, amt: number): string {
     val = Math.min(255, val);
     val = Math.max(0, val);
     let hexVal = val.toString(16);
-    return hexVal.length === 1 ? '0' : '' + hexVal;
+    // Always return 2 hex chars (bugfix: previously returned only "0" when padding was needed)
+    return (hexVal.length === 1 ? '0' : '') + hexVal;
   }
 
   let R = parseInt(color.substring(1, 3), 16);
@@ -55,6 +59,70 @@ const baseColors = (walColors: WalColors): BaseColors => ({
   errorForeground: walColors.colors.color1,
 });
 
+const dropdownColors = (walColors: WalColors) => ({
+  'dropdown.background': shadeColor(walColors.special.background, 10),
+  'dropdown.listBackground': shadeColor(walColors.special.background, 10),
+  'dropdown.border': shadeColor(walColors.special.background, 28),
+  'dropdown.foreground': walColors.special.foreground,
+});
+
+const settingsEditorColors = (walColors: WalColors) => ({
+  // Settings UI (Cursor seems to lean on these more than generic dropdown/input tokens)
+  'settings.headerForeground': walColors.special.foreground,
+  'settings.modifiedItemForeground': walColors.colors.color12,
+  'settings.inactiveSelectedItemBorder': shadeColor(
+    walColors.special.background,
+    28
+  ),
+
+  'settings.dropdownBackground': shadeColor(walColors.special.background, 10),
+  'settings.dropdownForeground': walColors.special.foreground,
+  'settings.dropdownBorder': shadeColor(walColors.special.background, 28),
+
+  'settings.checkboxBackground': shadeColor(walColors.special.background, 10),
+  'settings.checkboxForeground': walColors.special.foreground,
+  'settings.checkboxBorder': shadeColor(walColors.special.background, 28),
+
+  'settings.textInputBackground': shadeColor(walColors.special.background, 10),
+  'settings.textInputForeground': walColors.special.foreground,
+  'settings.textInputBorder': shadeColor(walColors.special.background, 28),
+
+  'settings.numberInputBackground': shadeColor(
+    walColors.special.background,
+    10
+  ),
+  'settings.numberInputForeground': walColors.special.foreground,
+  'settings.numberInputBorder': shadeColor(walColors.special.background, 28),
+});
+
+const iconToolbarColors = (walColors: WalColors) => ({
+  // Explorer/title action icons
+  'icon.foreground': walColors.special.foreground,
+  'icon.hoverForeground': walColors.colors.color12,
+
+  // Action toolbar hover/active states
+  'toolbar.hoverBackground': shadeColor(walColors.special.background, 16),
+  'toolbar.hoverOutline': shadeColor(walColors.special.background, 28),
+  'toolbar.activeBackground': shadeColor(walColors.special.background, 20),
+
+  // Common toggled state (e.g. pressed toolbar buttons)
+  'actionBar.toggledBackground': shadeColor(walColors.special.background, 22),
+});
+
+const menuColors = (walColors: WalColors) => ({
+  // Application menu bar (File/Edit/...)
+  'menubar.selectionBackground': shadeColor(walColors.special.background, 16),
+  'menubar.selectionForeground': walColors.special.foreground,
+  'menubar.selectionBorder': shadeColor(walColors.special.background, 28),
+
+  // Menu dropdowns
+  'menu.background': shadeColor(walColors.special.background, 10),
+  'menu.foreground': walColors.special.foreground,
+  'menu.selectionBackground': walColors.colors.color5,
+  'menu.selectionForeground': walColors.special.background,
+  'menu.separatorBackground': shadeColor(walColors.special.background, 28),
+});
+
 const inputColors = (walColors: WalColors): InputColors => ({
   'input.background': walColors.colors.color0,
   'input.foreground': walColors.colors.color7,
@@ -72,6 +140,23 @@ const listsAndTreesColors = (walColors: WalColors): ListsAndTreesColors => ({
   'list.invalidItemForeground': walColors.colors.color1,
   'list.errorForeground': walColors.colors.color1,
   'list.warningForeground': walColors.colors.color3,
+  // Selection / focus / hover are widely reused by views (including "title"-like chips)
+  'list.activeSelectionBackground': walColors.colors.color5,
+  'list.activeSelectionForeground': walColors.special.background,
+  // Make pill/chip-like backgrounds (e.g. agent conversation names) a bit lighter.
+  'list.inactiveSelectionBackground': shadeColor(
+    walColors.special.background,
+    32
+  ),
+  'list.inactiveSelectionForeground': walColors.special.foreground,
+  'list.focusBackground': walColors.colors.color5,
+  'list.focusForeground': walColors.special.background,
+  'list.hoverBackground': shadeColor(walColors.special.background, 24),
+  'list.hoverForeground': walColors.special.foreground,
+  'list.inactiveFocusBackground': shadeColor(walColors.special.background, 24),
+  // Cursor/VS Code uses this for match-highlighting inside quick pick rows.
+  // Keep it distinct from the highlight background but within the palette (use a dark accent).
+  'list.highlightForeground': walColors.colors.color1,
 });
 
 const terminalColors = (walColors: WalColors): IntegratedTerminalColors => {
@@ -108,8 +193,11 @@ const activityBarColors = (walColors: WalColors): ActivityBarColors => ({
 
 const sideBarColors = (walColors: WalColors): SideBarColors => ({
   'sideBarSectionHeader.background': walColors.special.background,
+  'sideBarSectionHeader.foreground': walColors.special.foreground,
   'sideBar.background': walColors.special.background,
   'sideBar.foreground': walColors.special.foreground,
+  'sideBarTitle.foreground': walColors.special.foreground,
+  'sideBar.border': shadeColor(walColors.special.background, 28),
 });
 
 const statusBarColors = (walColors: WalColors): StatusBarColors => ({
@@ -159,10 +247,108 @@ const gitColors = (walColors: WalColors): GitColors => ({
   'gitDecoration.untrackedResourceForeground': walColors.colors.color2,
 });
 
+const notificationColors = (walColors: WalColors) => ({
+  'notificationCenter.border': shadeColor(walColors.special.background, 28),
+  'notificationCenterHeader.background': shadeColor(
+    walColors.special.background,
+    12
+  ),
+  'notificationCenterHeader.foreground': walColors.special.foreground,
+  'notificationToast.border': shadeColor(walColors.special.background, 28),
+  'notifications.background': shadeColor(walColors.special.background, 10),
+  'notifications.foreground': walColors.special.foreground,
+  'notifications.border': shadeColor(walColors.special.background, 28),
+  'notificationLink.foreground': walColors.colors.color12,
+});
+
+const bannerColors = (walColors: WalColors) => ({
+  // VS Code banners (often used for update/promotional prompts)
+  'banner.background': shadeColor(walColors.special.background, 10),
+  'banner.foreground': walColors.special.foreground,
+  'banner.iconForeground': walColors.colors.color12,
+});
+
+// Common building blocks used by many custom/inline UIs (including Cursor overlays).
+const widgetAndButtonColors = (walColors: WalColors) => ({
+  // Editor widget surfaces (toolbars, popovers, etc.)
+  'editorWidget.background': shadeColor(walColors.special.background, 10),
+  'editorWidget.border': shadeColor(walColors.special.background, 28),
+  'editorWidget.resizeBorder': walColors.colors.color12,
+
+  // Buttons (e.g., "Keep All", "Undo All")
+  'button.background': walColors.colors.color5,
+  'button.foreground': walColors.special.background,
+  'button.hoverBackground': shadeColor(walColors.colors.color5, 12),
+
+  // Secondary buttons (common in update/toast prompts)
+  'button.secondaryBackground': shadeColor(walColors.special.background, 22),
+  'button.secondaryForeground': walColors.special.foreground,
+  'button.secondaryHoverBackground': shadeColor(
+    walColors.special.background,
+    28
+  ),
+
+  // Badges / counters (e.g., "1/5")
+  'badge.background': shadeColor(walColors.special.background, 22),
+  'badge.foreground': walColors.special.foreground,
+
+  // Progress accents
+  'progressBar.background': walColors.colors.color12,
+});
+
+const titleBarColors = (walColors: WalColors): TitleBarColors => ({
+  'titleBar.activeBackground': walColors.special.background,
+  'titleBar.activeForeground': walColors.special.foreground,
+  'titleBar.inactiveBackground': shadeColor(walColors.special.background, 18),
+  'titleBar.inactiveForeground': shadeColor(walColors.special.foreground, 18),
+  'titleBar.border': shadeColor(walColors.special.background, 28),
+});
+
+const quickInputColors = (walColors: WalColors): QuickInputColors => ({
+  // Command palette / quick pick surface
+  'quickInput.background': shadeColor(walColors.special.background, 10),
+  'quickInput.foreground': walColors.special.foreground,
+  'quickInputTitle.background': shadeColor(walColors.special.background, 16),
+
+  // Group header inside the picker
+  'pickerGroup.border': walColors.colors.color12,
+  'pickerGroup.foreground': walColors.colors.color12,
+
+  // Focus/selection styling in the list
+  'quickInputList.focusBackground': walColors.colors.color5,
+  'quickInputList.focusForeground': walColors.special.background,
+  'quickInputList.focusIconForeground': walColors.special.background,
+
+  'quickInputList.activeSelectionBackground': walColors.colors.color5,
+  'quickInputList.activeSelectionForeground': walColors.special.background,
+  'quickInputList.inactiveSelectionBackground': shadeColor(
+    walColors.special.background,
+    20
+  ),
+  'quickInputList.inactiveSelectionForeground': walColors.special.foreground,
+  'quickInputList.inactiveFocusBackground': shadeColor(
+    walColors.special.background,
+    20
+  ),
+});
+
+// Cursor's internal titlebar widgets often map to VS Code's "command center" tokens.
+const commandCenterColors = (walColors: WalColors): CommandCenterColors => ({
+  'commandCenter.background': shadeColor(walColors.special.background, 10),
+  'commandCenter.foreground': walColors.special.foreground,
+  'commandCenter.activeBackground': walColors.colors.color5,
+  'commandCenter.activeForeground': walColors.special.background,
+  'commandCenter.border': shadeColor(walColors.special.background, 28),
+});
+
 export const generateColorTheme = (walColors: WalColors): ColorOptions => {
   const mappers = [
     baseColors,
+    dropdownColors,
     inputColors,
+    settingsEditorColors,
+    iconToolbarColors,
+    menuColors,
     listsAndTreesColors,
     terminalColors,
     activityBarColors,
@@ -172,12 +358,20 @@ export const generateColorTheme = (walColors: WalColors): ColorOptions => {
     editorColors,
     editorGroupColors,
     gitColors,
+    notificationColors,
+    bannerColors,
+    widgetAndButtonColors,
+    titleBarColors,
+    quickInputColors,
+    commandCenterColors,
   ];
 
-  return mappers.reduce(
+  const result = mappers.reduce(
     (acc, mapper) => Object.assign(acc, mapper(walColors)),
     {}
   );
+
+  return result;
 };
 
 export const generateTokenColors = (

@@ -4,8 +4,9 @@
   "description": "wal theme generator",
   "version": "0.1.0",
   "publisher": "cmschuetz12",
+  "license": "MIT",
   "engines": {
-    "vscode": "^1.25.0"
+    "vscode": "^1.22.0"
   },
   "categories": [
     "Other"
@@ -43,7 +44,10 @@
     "watch": "tsc -watch -p ./",
     "package": "yarn compile && yes | yarn vsce package",
     "install": "yarn package",
-    "install-extension": "code --install-extension wal-0.1.0.vsix; cursor --install-extension wal-0.1.0.vsix",
+    "install-ide": "$IDE --install-extension wal-0.1.0.vsix 2>/dev/null && echo Extension installed for $IDE. || echo Skipping extension install for $IDE, not installed.",
+    "install-cursor": "IDE=cursor yarn --silent install-ide",
+    "install-vscode": "IDE=code yarn --silent install-ide",
+    "install-extension": "yarn --silent install-vscode; yarn --silent install-cursor",
     "test": "yarn compile && node ./node_modules/vscode/bin/test"
   },
   "devDependencies": {
