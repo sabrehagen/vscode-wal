@@ -18,6 +18,8 @@ import {
   TitleBarColors,
   QuickInputColors,
   CommandCenterColors,
+  PanelColors,
+  BreadcrumbsColors,
 } from './types';
 
 function shadeColor(color: string, amt: number): string {
@@ -211,8 +213,29 @@ const statusBarColors = (walColors: WalColors): StatusBarColors => ({
 const tabColors = (walColors: WalColors): TabColors => ({
   'tab.activeBackground': walColors.special.background,
   'tab.activeForeground': walColors.special.foreground,
-  'tab.inactiveBackground': shadeColor(walColors.special.background, 30),
-  'tab.inactiveForeground': shadeColor(walColors.special.foreground, 30),
+  'tab.activeBorder': walColors.special.background,
+  'tab.activeBorderTop': walColors.colors.color12,
+  'tab.border': shadeColor(walColors.special.background, 28),
+  'tab.hoverBackground': shadeColor(walColors.special.background, 16),
+  'tab.hoverForeground': walColors.special.foreground,
+  'tab.inactiveBackground': shadeColor(walColors.special.background, 12),
+  'tab.inactiveForeground': shadeColor(walColors.special.foreground, -40),
+  'tab.lastPinnedBorder': shadeColor(walColors.special.background, 28),
+  'tab.selectedBackground': shadeColor(walColors.special.background, 16),
+  'tab.selectedForeground': walColors.special.foreground,
+  'tab.unfocusedActiveBackground': walColors.special.background,
+  'tab.unfocusedActiveForeground': shadeColor(
+    walColors.special.foreground,
+    -25
+  ),
+  'tab.unfocusedInactiveBackground': shadeColor(
+    walColors.special.background,
+    12
+  ),
+  'tab.unfocusedInactiveForeground': shadeColor(
+    walColors.special.foreground,
+    -55
+  ),
 });
 
 const editorColors = (walColors: WalColors): EditorColors => ({
@@ -235,10 +258,32 @@ const editorColors = (walColors: WalColors): EditorColors => ({
 });
 
 const editorGroupColors = (walColors: WalColors): EditorGroupColors => ({
+  'editorGroup.border': shadeColor(walColors.special.background, 28),
+  'editorGroupHeader.noTabsBackground': walColors.special.background,
   'editorGroupHeader.tabsBackground': shadeColor(
     walColors.special.background,
-    20
+    12
   ),
+  'editorGroupHeader.tabsBorder': shadeColor(walColors.special.background, 28),
+});
+
+const panelColors = (walColors: WalColors): PanelColors => ({
+  'panel.background': walColors.special.background,
+  'panel.border': shadeColor(walColors.special.background, 28),
+  'panelTitle.activeBorder': walColors.colors.color12,
+  'panelTitle.activeForeground': walColors.special.foreground,
+  'panelTitle.inactiveForeground': shadeColor(
+    walColors.special.foreground,
+    -40
+  ),
+});
+
+const breadcrumbsColors = (walColors: WalColors): BreadcrumbsColors => ({
+  'breadcrumb.background': walColors.special.background,
+  'breadcrumb.foreground': shadeColor(walColors.special.foreground, -40),
+  'breadcrumb.focusForeground': walColors.special.foreground,
+  'breadcrumb.activeSelectionForeground': walColors.special.foreground,
+  'breadcrumbPicker.background': shadeColor(walColors.special.background, 10),
 });
 
 const gitColors = (walColors: WalColors): GitColors => ({
@@ -357,6 +402,8 @@ export const generateColorTheme = (walColors: WalColors): ColorOptions => {
     tabColors,
     editorColors,
     editorGroupColors,
+    panelColors,
+    breadcrumbsColors,
     gitColors,
     notificationColors,
     bannerColors,

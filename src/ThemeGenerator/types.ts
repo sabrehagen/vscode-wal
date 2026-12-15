@@ -268,9 +268,15 @@ export type TabColors = Partial<
     | 'tab.unfocusedActiveBorderTop'
     | 'tab.inactiveBackground'
     | 'tab.inactiveForeground'
+    | 'tab.lastPinnedBorder'
+    | 'tab.selectedBackground'
+    | 'tab.selectedForeground'
+    | 'tab.unfocusedActiveBackground'
     | 'tab.unfocusedActiveForeground'
+    | 'tab.unfocusedInactiveBackground'
     | 'tab.unfocusedInactiveForeground'
     | 'tab.hoverBackground'
+    | 'tab.hoverForeground'
     | 'tab.unfocusedHoverBackground'
     | 'tab.hoverBorder'
     | 'tab.unfocusedHoverBorder',
@@ -411,7 +417,7 @@ type MergeConflictsColors = Partial<
   >
 >;
 
-type PanelColors = Partial<
+export type PanelColors = Partial<
   Record<
     | 'panel.background'
     | 'panel.border'
@@ -582,8 +588,9 @@ type SettingsEditorColors = Partial<{
   'settings.numberInputBorder': string;
 }>;
 
-type BreadcrumbsColors = Partial<
+export type BreadcrumbsColors = Partial<
   Record<
+    | 'breadcrumb.background'
     | 'breadcrumb.foreground'
     | 'breadcrumb.focusForeground'
     | 'breadcrumb.activeSelectionForeground'
